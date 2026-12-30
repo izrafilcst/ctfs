@@ -23,7 +23,7 @@ Capacidade calculada para 120 h por mês, com 90% de cache e 1% de saída. Um ag
 | [Synthetic Standard](https://synthetic.new/pricing) | 30 | DeepSeek 1214 | 22 M/h, segundo o site | De fábrica | Cota semanal |
 | [Synthetic Big](https://synthetic.new/pricing) | 90 | DeepSeek 1214 | Sem cota no modo lento, até 5 em paralelo | De fábrica | Modo em beta, "muito mais lento" |
 | [Z.ai Pro](https://docs.z.ai/devpack/overview) | cerca de 80 | GLM-5.4 | 27 M/h fora de pico | De fábrica | omp fora da lista de ferramentas; preço de terceiros |
-| [OpenCode Go](https://opencode.ai/docs/go) | 10 | DeepSeek 1214 | 35 M/h fora de pico | De fábrica | Exige liberar a região "Global", que inclui a China |
+| [OpenCode Go](https://opencode.ai/docs/go) | 10 | DeepSeek 1214 | 35 M/h fora de pico | De fábrica | Exige liberar a região "Global"; acordo de retenção zero renovado mês a mês |
 | [NanoGPT Pro](https://nano-gpt.com/subscription) | 12 | Versões abliterated do DeepSeek 1214 | 2 M/h | Reduzidas | 60 milhões de tokens de entrada por semana; cache conta inteiro |
 
 - **Venice Plus:** a mensalidade vira US$ 75 em créditos, que valem na API e acumulam por dois meses. Sem saldo avulso, a API para quando o crédito acaba, sem cobrança extra. A conta usa o preço cheio do modelo.
@@ -36,7 +36,7 @@ Capacidade calculada para 120 h por mês, com 90% de cache e 1% de saída. Um ag
 |---|---:|---:|---|
 | 4x RTX 3090 | 1,22 | 167 | 4 agentes a cerca de 28 tokens/s cada, GLM-5.3-Flash a 2 bits |
 | 2x RTX PRO 6000 | 3,91 | 695 | DeepSeek 1214 comprimido, sem medição em paralelo |
-| 4x RTX PRO 6000 | 7,72 a 8,11 | 1.131 a 1.163 | [8 agentes a cerca de 23 tokens/s cada](https://deploy.helix.ml/blog/glm53-flash-on-rtx-pro-6000-part-1), GLM-5.3-Flash a 4 bits |
+| 4x RTX PRO 6000 | 7,72 a 8,11 | 1.131 a 1.163 | [184 tokens/s somando 8 pedidos, 4 rodando por vez](https://deploy.helix.ml/blog/glm53-flash-on-rtx-pro-6000-part-1), GLM-5.3-Flash a 4 bits |
 
 ## Comparação
 
