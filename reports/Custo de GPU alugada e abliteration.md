@@ -11,6 +11,33 @@ Preços coletados em 30/12/2026, em dólares. Cenário: agente de código em omp
 
 Nenhuma opção atende às quatro prioridades juntas (custo, sem recusas, privacidade, qualidade). A Venice chega mais perto, mas o código passa por um terceiro.
 
+**Com vários subagentes e mensalidade fixa**, a escolha é a Venice Plus, de US$ 68 por mês. Ver a próxima seção.
+
+## Subagentes com mensalidade fixa
+
+Capacidade calculada para 120 h por mês, com 90% de cache e 1% de saída. Um agente típico consome cerca de 7 milhões de tokens por hora.
+
+| Plano | US$/mês | Modelo | Capacidade | Recusas | Ressalva |
+|---|---:|---|---:|---|---|
+| **[Venice Plus](https://venice.ai/pricing)** | **68** | DeepSeek 1214 Unrestricted | 22 M/h | Reduzidas | Limite de requisições só aparece na conta |
+| [Synthetic Standard](https://synthetic.new/pricing) | 30 | DeepSeek 1214 | 22 M/h, segundo o site | De fábrica | Cota semanal |
+| [Synthetic Big](https://synthetic.new/pricing) | 90 | DeepSeek 1214 | Sem cota no modo lento, até 5 em paralelo | De fábrica | Modo em beta, "muito mais lento" |
+| [Z.ai Pro](https://docs.z.ai/devpack/overview) | cerca de 80 | GLM-5.4 | 27 M/h fora de pico | De fábrica | omp fora da lista de ferramentas; preço de terceiros |
+| [OpenCode Go](https://opencode.ai/docs/go) | 10 | DeepSeek 1214 | 35 M/h fora de pico | De fábrica | Exige liberar a região "Global", que inclui a China |
+| [NanoGPT Pro](https://nano-gpt.com/subscription) | 12 | Versões abliterated do DeepSeek 1214 | 2 M/h | Reduzidas | 60 milhões de tokens de entrada por semana; cache conta inteiro |
+
+- **Venice Plus:** a mensalidade vira US$ 75 em créditos, que valem na API e acumulam por dois meses. Sem saldo avulso, a API para quando o crédito acaba, sem cobrança extra. A conta usa o preço cheio do modelo.
+- **Synthetic:** [não armazena prompts enviados pela API](https://synthetic.new/policies/privacy). No omp, o modo sem cota é o modelo `infinite:small:vision`.
+- **omp 19.9.0:** reconhece os provedores `venice`, `synthetic`, `opencode-go` e `nanogpt`.
+
+**GPU em datacenter para o mesmo fim** (Vast.ai, 4 h por dia):
+
+| Máquina | US$/h | US$/mês | Em paralelo |
+|---|---:|---:|---|
+| 4x RTX 3090 | 1,22 | 167 | 4 agentes a cerca de 28 tokens/s cada, GLM-5.3-Flash a 2 bits |
+| 2x RTX PRO 6000 | 3,91 | 695 | DeepSeek 1214 comprimido, sem medição em paralelo |
+| 4x RTX PRO 6000 | 7,72 a 8,11 | 1.131 a 1.163 | [8 agentes a cerca de 23 tokens/s cada](https://deploy.helix.ml/blog/glm53-flash-on-rtx-pro-6000-part-1), GLM-5.3-Flash a 4 bits |
+
 ## Comparação
 
 Uso típico: 120 h por mês e 7 milhões de tokens por hora, com 90% da entrada lida do cache.
@@ -173,11 +200,12 @@ Para a GPU, abra antes um túnel: `ssh -p PORTA root@HOST -L 30000:localhost:300
 
 ## Próximo passo
 
-Coloque um crédito pequeno na Venice, trabalhe uma semana e olhe no painel o preço cobrado, os tokens por hora e o acerto de cache. Esses três números confirmam ou derrubam a tabela. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
+Assine um mês da Venice Plus (ou coloque um crédito pequeno, se preferir pagar por uso), trabalhe uma semana e olhe no painel o preço cobrado, os tokens por hora e o acerto de cache. Esses três números confirmam ou derrubam a tabela. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
 
 ## O que não foi confirmado
 
 - Preço da Venice depois do fim anunciado da promoção.
+- Limites de requisições simultâneas da Venice, do OpenCode Go e da Z.ai, e a velocidade do modo sem cota da Synthetic.
 - Quanto o 1214 Unrestricted da Venice recusa. A página diz que foi "ajustado para reduzir recusas", sem publicar a taxa.
 - Consumo real de tokens. O valor de 7 milhões por hora é estimativa.
 - Desempenho dos modelos comprimidos em máquinas da Vast.ai; nada foi alugado.
