@@ -6,12 +6,17 @@ Preços coletados em 30/12/2026, em dólares. Cenário: agente de código em omp
 
 1. **Alugar GPU sai mais caro que o abliteration.ai para rodar o mesmo modelo.** O DeepSeek V4.1 Flash 1214 custa cerca de US$ 175 por mês no abliteration.ai e US$ 430 ou mais em GPU alugada.
 2. **A GPU só empata ou ganha com um modelo inferior.** O GLM-5.3-Flash, comprimido a cerca de 2 bits por peso, roda em 4x RTX 3090 a partir de US$ 125 por mês. Com 4 h por dia, só 4 das 11 ofertas confiáveis ficaram abaixo de US$ 150, nenhuma em datacenter.
-3. **Há uma terceira opção bem mais barata: a API da Venice**, com o `deepseek-v4-1-flash-1214-unrestricted`. Sai por cerca de US$ 23 por mês, 7 a 8 vezes menos que o abliteration.ai com o mesmo modelo de base. É por onde eu começaria.
+3. **Há uma terceira opção bem mais barata: a API da Venice**, com o `deepseek-v4-1-flash-1214-unrestricted`. Sai por cerca de US$ 23 por mês, 7 a 8 vezes menos que o abliteration.ai com o mesmo modelo de base. É a mais barata para quem paga por uso, com as ressalvas da seção sobre a Venice.
 4. **O abliteration.ai Flash cabe no teto até uns 6 milhões de tokens por hora**, ou no uso típico de 3 h por dia (US$ 131). Com 4 a 5 h por dia, passa. O modelo dele baseado no GLM-5.3 passa de US$ 200 até em uso leve.
 
-Nenhuma opção atende às quatro prioridades juntas (custo, sem recusas, privacidade, qualidade). A Venice chega mais perto, mas o código passa por um terceiro.
+Nenhuma opção atende às quatro prioridades juntas (custo, sem recusas, privacidade, qualidade). Em todas as APIs, o código passa por um terceiro.
 
-**Com vários subagentes e mensalidade fixa**, a escolha é a Venice Plus, de US$ 68 por mês. Ver a próxima seção.
+**Com vários subagentes e mensalidade fixa**, a escolha depende da tarefa:
+
+- **Bug bounty e trabalho pago:** Synthetic Standard, de US$ 30, com o DeepSeek 1214 original.
+- **CTF e laboratório:** a mesma Synthetic resolve. A Venice Plus, de US$ 68, entra se as recusas atrapalharem.
+
+Uma versão anterior deste relatório indicava a Venice Plus para tudo. A mudança vem de três pontos, detalhados em "Venice: o que pesar antes de assinar".
 
 ## Subagentes com mensalidade fixa
 
@@ -19,8 +24,8 @@ Capacidade calculada para 120 h por mês, com 90% de cache e 1% de saída. Um ag
 
 | Plano | US$/mês | Modelo | Capacidade | Recusas | Ressalva |
 |---|---:|---|---:|---|---|
-| **[Venice Plus](https://venice.ai/pricing)** | **68** | DeepSeek 1214 Unrestricted | 22 M/h | Reduzidas | Limite de requisições só aparece na conta |
-| [Synthetic Standard](https://synthetic.new/pricing) | 30 | DeepSeek 1214 | 22 M/h, segundo o site | De fábrica | Cota semanal |
+| [Venice Plus](https://venice.ai/pricing) | 68 | DeepSeek 1214 Unrestricted | 22 M/h | Reduzidas | Termos citam uso pessoal e não comercial; limite de requisições só aparece na conta |
+| **[Synthetic Standard](https://synthetic.new/pricing)** | **30** | DeepSeek 1214 | 22 M/h, segundo o site | De fábrica | Cota semanal |
 | [Synthetic Big](https://synthetic.new/pricing) | 90 | DeepSeek 1214 | Sem cota no modo lento, até 5 em paralelo | De fábrica | Modo em beta, "muito mais lento" |
 | [Z.ai Pro](https://docs.z.ai/devpack/overview) | cerca de 80 | GLM-5.4 | 27 M/h fora de pico | De fábrica | omp fora da lista de ferramentas; preço de terceiros |
 | [OpenCode Go](https://opencode.ai/docs/go) | 10 | DeepSeek 1214 | 35 M/h fora de pico | De fábrica | Exige liberar a região "Global"; acordo de retenção zero renovado mês a mês |
@@ -114,6 +119,12 @@ Com compressão mais leve (4 bits), o GLM-5.3-Flash precisa de 4x RTX PRO 6000: 
 - **Remover recusas quase não reduz a capacidade.** Em teste da [Anthropic com o GLM-5.3](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities), a recusa a pedidos nocivos caiu de mais de 90% para 2% a 12%, com perda de poucos pontos em uma avaliação de segurança.
 - **Talvez você não precise de um modelo sem recusas.** Um [estudo com DeepSeek e GLM](https://arxiv.org/abs/2611.40063) não achou vantagem consistente das versões abliterated em tarefas de segurança. Não encontrei medição de recusa em CTFs legítimos.
 
+## Venice: o que pesar antes de assinar
+
+- **Uso comercial:** os [termos](https://venice.ai/legal/tos) (seção 7.1) dão licença "somente para uso pessoal e não comercial", inclusive para gerar chaves de API. Bug bounty com recompensa fica em zona cinzenta; vale confirmar com o suporte.
+- **Privacidade questionada:** em novembro de 2026, o pesquisador [KTibow mostrou](https://github.com/KTibow/venetian-recursion) que modelos de imagem anunciados como "self-hosted" rodavam em terceiros. O fundador [confirmou o uso de parceiros](https://www.coingabbar.com/en/venice-ai-privacy-allegations-researcher-probe-voorhees-reply) com contrato de retenção zero e contestou as falhas de criptografia. O teste não prova que prompts foram guardados. Não encontrei auditoria independente publicada.
+- **Opinião de pentesters:** a [Include Security](https://blog.includesecurity.com/2026/10/abliterated-models-in-appsec-pentesting/) comparou o GLM-5.3 original com o `abliterated-model-large-v2`, que a Venice revende. O original não recusou nenhum dos cinco exploits pedidos e achou mais falhas; o abliterated acertou 4 de 5 exploits na primeira tentativa, contra 2 de 5, mas tendeu mais a ações destrutivas e a sair do escopo. Para eles, o modelo original continua sendo o melhor padrão.
+
 ## Privacidade
 
 - **Venice "Private":** promete [retenção zero por contrato](https://docs.venice.ai/overview/privacy). O modelo E2EE roda em enclave isolado, mas a criptografia ponta a ponta [precisa ser feita pelo cliente](https://docs.venice.ai/guides/features/tee-e2ee-models). omp e opencode enviam texto puro, então o pedido ainda passa legível pela API da Venice.
@@ -200,7 +211,7 @@ Para a GPU, abra antes um túnel: `ssh -p PORTA root@HOST -L 30000:localhost:300
 
 ## Próximo passo
 
-Assine um mês da Venice Plus (ou coloque um crédito pequeno, se preferir pagar por uso), trabalhe uma semana e olhe no painel o preço cobrado, os tokens por hora e o acerto de cache. Esses três números confirmam ou derrubam a tabela. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
+Assine um mês da Synthetic Standard, trabalhe uma semana e olhe no painel o preço cobrado, os tokens por hora e o acerto de cache. Esses três números confirmam ou derrubam a tabela. Se as recusas atrapalharem em CTF, teste a Venice: a conta gratuita dá 10 mensagens por dia. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
 
 ## O que não foi confirmado
 
