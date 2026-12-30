@@ -127,7 +127,7 @@ Com compressão mais leve (4 bits), o GLM-5.3-Flash precisa de 4x RTX PRO 6000: 
 
 ## Privacidade
 
-- **Venice "Private":** promete [retenção zero por contrato](https://docs.venice.ai/overview/privacy). O modelo E2EE roda em enclave isolado, mas a criptografia ponta a ponta [precisa ser feita pelo cliente](https://docs.venice.ai/guides/features/tee-e2ee-models). omp e opencode enviam texto puro, então o pedido ainda passa legível pela API da Venice.
+- **Venice "Private":** promete [retenção zero por contrato](https://docs.venice.ai/overview/privacy), mas parte dos modelos roda em [parceiros como Baseten e DeepInfra](https://venice.ai/subprocessors). Em 26/11/2026, pesquisadores acusaram a empresa de esconder isso; o [fundador confirmou o uso de parceiros](https://cryptonews.net/news/analytics/33812004/), negou que haja armazenamento e a documentação foi corrigida. Não achei auditoria independente. Evite enviar segredos ou dados reais de alvos. O modelo E2EE roda em enclave isolado, mas a criptografia ponta a ponta [precisa ser feita pelo cliente](https://docs.venice.ai/guides/features/tee-e2ee-models). omp e opencode enviam texto puro, então o pedido ainda passa legível pela API da Venice.
 - **abliteration.ai:** [não armazena prompts por padrão](https://abliteration.ai/data-handling), exceto em buscas na web, que vão a terceiros.
 - **Vast.ai:** alugar não é o mesmo que rodar em casa. A máquina é de outra pessoa, e a documentação consultada não diz se o anfitrião consegue ler o contêiner. Para dados de cliente, use só ofertas de datacenter, que passaram do teto.
 
