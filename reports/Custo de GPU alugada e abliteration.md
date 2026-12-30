@@ -11,12 +11,14 @@ Preços coletados em 30/12/2026, em dólares. Cenário: agente de código em omp
 
 Nenhuma opção atende às quatro prioridades juntas (custo, sem recusas, privacidade, qualidade). Em todas as APIs, o código passa por um terceiro.
 
-**Com vários subagentes e mensalidade fixa**, a escolha depende da tarefa:
+**Com vários subagentes, mensalidade fixa e sem recusas como exigência**, sobram dois planos:
 
-- **Bug bounty e trabalho pago:** Synthetic Standard, de US$ 30, com o DeepSeek 1214 original.
-- **CTF e laboratório:** a mesma Synthetic resolve. A Venice Plus, de US$ 68, entra se as recusas atrapalharem.
+- **NanoGPT Pro, US$ 12:** inclui versões do DeepSeek 1214 sem recusas, e os [termos](https://nano-gpt.com/terms) permitem uso comercial, o que cobre bug bounty pago. Cota de cerca de 9 h por semana com um agente.
+- **Venice Plus, US$ 68:** cota para cerca de 3 agentes, 4 h por dia. Fica para CTF e laboratório, porque os termos falam em uso não comercial.
 
-Uma versão anterior deste relatório indicava a Venice Plus para tudo. A mudança vem de três pontos, detalhados em "Venice: o que pesar antes de assinar".
+Os dois juntos somam US$ 80. Se as recusas de fábrica forem aceitáveis, a Synthetic Standard, de US$ 30, rende mais.
+
+**O quanto "sem recusas" é real.** O autor do [modelo que a Venice usa](https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED) relata 0,4% de recusas diretas em 1.000 pedidos adversariais e nenhuma falha em 130 de segurança ofensiva, em teste próprio. O serviço ainda pode aplicar regras por cima do modelo: o abliteration.ai, por exemplo, mantém bloqueios para exploração infantil e autolesão.
 
 ## Subagentes com mensalidade fixa
 
@@ -211,13 +213,13 @@ Para a GPU, abra antes um túnel: `ssh -p PORTA root@HOST -L 30000:localhost:300
 
 ## Próximo passo
 
-Assine um mês da Synthetic Standard, trabalhe uma semana e olhe no painel o preço cobrado, os tokens por hora e o acerto de cache. Esses três números confirmam ou derrubam a tabela. Se as recusas atrapalharem em CTF, teste a Venice: a conta gratuita dá 10 mensagens por dia. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
+Assine um mês do NanoGPT Pro e use o `deepseek/deepseek-v4.1-flash-1214-uncensored` em uma máquina de laboratório. Olhe no painel os tokens por hora e o acerto de cache, e anote as recusas. Se a cota semanal acabar cedo, some a Venice Plus. Se a qualidade agradar, não há motivo financeiro para alugar GPU.
 
 ## O que não foi confirmado
 
 - Preço da Venice depois do fim anunciado da promoção.
 - Limites de requisições simultâneas da Venice, do OpenCode Go e da Z.ai, e a velocidade do modo sem cota da Synthetic.
-- Quanto o 1214 Unrestricted da Venice recusa. A página diz que foi "ajustado para reduzir recusas", sem publicar a taxa.
+- Taxa de recusa dos modelos sem censura em teste independente. Os números disponíveis são dos próprios autores.
 - Consumo real de tokens. O valor de 7 milhões por hora é estimativa.
 - Desempenho dos modelos comprimidos em máquinas da Vast.ai; nada foi alugado.
 - Qualidade em código das versões a 2 bits. Só há medida de semelhança com o original: a de 4x RTX 3090 escolhe o mesmo token seguinte em cerca de 88% dos casos.
